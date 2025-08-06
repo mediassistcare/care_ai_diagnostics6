@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care AI Diagnostics - Medical Symptom Checker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="logo d-flex align-items-center">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="16" fill="#00d4aa"/>
+                            <path d="M16 8v16M8 16h16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Care AI Diagnostics</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="#" class="nav-link">For business</a>
+                    <a href="#" class="nav-link">Restart assessment</a>
+                    <div class="language-selector">
+                        <span>English</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M4.427 9.573L8 6l3.573 3.573"/>
+                        </svg>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-step="1">
+                    <span class="nav-text">Introduction</span>
+                </div>
+                <div class="nav-item" data-step="2">
+                    <span class="nav-text">Patient</span>
+                </div>
+                <div class="nav-item" data-step="3">
+                    <span class="nav-text">Symptoms</span>
+                </div>
+                <div class="nav-item" data-step="4">
+                    <span class="nav-text">Regions</span>
+                </div>
+                <div class="nav-item" data-step="5">
+                    <span class="nav-text">Interview</span>
+                </div>
+                <div class="nav-item" data-step="6">
+                    <span class="nav-text">Results</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <button class="back-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293 5.354 4.646z"/>
+                    </svg>
+                    Back
+                </button>
+            </div>
+
+            <div class="content-body">
+                <!-- Step 1: Introduction -->
+                <div class="step-content active" id="step-1">
+                    <div class="step-header">
+                        <h1 class="step-title">What sex was originally listed on your birth certificate?</h1>
+                    </div>
+                    
+                    <div class="selection-cards">
+                        <div class="selection-card" data-value="female">
+                            <div class="card-icon">
+                                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                    <circle cx="32" cy="20" r="12" stroke="#007bff" stroke-width="3" fill="none"/>
+                                    <path d="M32 32v20M26 46h12" stroke="#007bff" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="card-label">Female</div>
+                        </div>
+                        
+                        <div class="selection-card" data-value="male">
+                            <div class="card-icon">
+                                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                    <circle cx="26" cy="38" r="12" stroke="#007bff" stroke-width="3" fill="none"/>
+                                    <path d="M35 29l14-14M41 15h8v8" stroke="#007bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="card-label">Male</div>
+                        </div>
+                    </div>
+                    
+                    <div class="age-input-section mt-4">
+                        <div class="age-input-container">
+                            <input type="number" class="age-input" id="age" min="0" max="120" placeholder="Enter your age">
+                            <span class="age-label">years old</span>
+                        </div>
+                    </div>
+                    
+                    <div class="help-section">
+                        <a href="#" class="help-link">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/>
+                            </svg>
+                            What should I select?
+                        </a>
+                        <a href="#" class="help-link">Report an issue with this question</a>
+                    </div>
+                </div>
+
+                <!-- Step 2: Patient - Medical History -->
+                <div class="step-content" id="step-2">
+                    <div class="step-header">
+                        <h1 class="step-title">How does each of these statements relate to you?</h1>
+                        <p class="step-subtitle">Select one answer for each statement</p>
+                    </div>
+                    
+                    <div class="history-questions">
+                        <!-- Medical history questions with radio buttons will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Step 3: Symptoms -->
+                <div class="step-content" id="step-3">
+                    <div class="step-header">
+                        <h1 class="step-title">What are your symptoms?</h1>
+                        <p class="step-subtitle">Type and select the symptoms you are experiencing</p>
+                    </div>
+                    
+                    <div class="symptom-search-container">
+                        <div class="symptom-search">
+                            <input type="text" class="form-control" id="symptomInput" placeholder="Type your symptoms...">
+                            <div id="symptomSuggestions" class="suggestions"></div>
+                        </div>
+                        <div id="selectedSymptoms" class="selected-symptoms"></div>
+                        
+                        <!-- Free text input section -->
+                        <div class="free-text-symptoms mt-4">
+                            <h3 class="free-text-title">Or describe your symptoms in your own words:</h3>
+                            <textarea id="freeTextSymptoms" class="form-control free-text-input" 
+                                     placeholder="Describe any symptoms you're experiencing..." 
+                                     rows="4"></textarea>
+                            <small class="text-muted">You can use this space to describe symptoms that aren't in the suggestions above</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Regions -->
+                <div class="step-content" id="step-4">
+                    <div class="step-header">
+                        <h1 class="step-title">Select the region you live in and regions you have traveled to in the past 3 months.</h1>
+                    </div>
+                    
+                    <div class="regions-container">
+                        <!-- Americas -->
+                        <div class="region-section">
+                            <h3>Americas</h3>
+                            <div class="region-options row">
+                                <div class="col-md-6">
+                                    <div class="region-option">
+                                        <input type="checkbox" id="north-america" value="North America" class="region-checkbox">
+                                        <label for="north-america" class="region-label">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNmY0ZmYiLz48cGF0aCBkPSJNMTAgMjBIMjBWMzBIMzBWNDBINDBWNTBINTBWNDBINjBWMzBINzBWMjBIODBWMTBIOTBWMjBIODBWMzBIOTBWNDBIODBWNTBIOTBWNjBIODBWNzBINzBWNjBINjBWNzBINTBWNjBINDBWNzBIMzBWNjBIMjBWNzBIMTBWNjBWNTBWNDBWMzBWMjBaIiBmaWxsPSIjMzMzIi8+PC9zdmc+" alt="North America" class="region-map">
+                                            <span>North America</span>
+                                        </label>
+                                        <button class="details-btn" data-region="north-america">Details</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="region-option">
+                                        <input type="checkbox" id="central-south-america" value="Central or South America" class="region-checkbox">
+                                        <label for="central-south-america" class="region-label">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNmY0ZmYiLz48cGF0aCBkPSJNMzAgMjBINDBWMzBINTBWNDBINDBWNTBINTBWNjBINjBWNzBINTBWNjBINDBWNzBIMzBWNjBIMjBWNTBIMzBWNDBIMjBWMzBIMzBWMjBaIiBmaWxsPSIjMzMzIi8+PC9zdmc+" alt="Central or South America" class="region-map">
+                                            <span>Central or South America</span>
+                                        </label>
+                                        <button class="details-btn" data-region="central-south-america">Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Europe -->
+                        <div class="region-section">
+                            <h3>Europe</h3>
+                            <div class="region-options row">
+                                <div class="col-md-6">
+                                    <div class="region-option">
+                                        <input type="checkbox" id="europe" value="Europe" class="region-checkbox">
+                                        <label for="europe" class="region-label">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNmY0ZmYiLz48cGF0aCBkPSJNMjAgMTBIMzBWMjBINDBWMzBINTBWMjBINjBWMzBINzBWMjBIODBWMzBINzBWNDBINjBWNTBINTBWNDBINDBWNTBIMzBWNDBIMjBWMzBWMjBWMTBaIiBmaWxsPSIjMzMzIi8+PC9zdmc+" alt="Europe" class="region-map">
+                                            <span>Europe</span>
+                                        </label>
+                                        <button class="details-btn" data-region="europe">Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Africa -->
+                        <div class="region-section">
+                            <h3>Africa</h3>
+                            <div class="region-options row">
+                                <div class="col-md-6">
+                                    <div class="region-option">
+                                        <input type="checkbox" id="north-africa" value="North Africa" class="region-checkbox">
+                                        <label for="north-africa" class="region-label">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNmY0ZmYiLz48cGF0aCBkPSJNMjAgMTBINDBWMjBINjBWMzBINzBWNDBINjBWMzBINDBWMjBIMjBWMTBaIiBmaWxsPSIjMzMzIi8+PC9zdmc+" alt="North Africa" class="region-map">
+                                            <span>North Africa</span>
+                                        </label>
+                                        <button class="details-btn" data-region="north-africa">Details</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="region-option">
+                                        <input type="checkbox" id="central-africa" value="Central Africa" class="region-checkbox">
+                                        <label for="central-africa" class="region-label">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNmY0ZmYiLz48cGF0aCBkPSJNMzAgMjVINTBWMzVINzBWNDVINTBWNTVIMzBWNDVWMzVWMjVaIiBmaWxsPSIjMzMzIi8+PC9zdmc+" alt="Central Africa" class="region-map">
+                                            <span>Central Africa</span>
+                                        </label>
+                                        <button class="details-btn" data-region="central-africa">Details</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="region-option">
+                                        <input type="checkbox" id="south-africa" value="South Africa" class="region-checkbox">
+                                        <label for="south-africa" class="region-label">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNmY0ZmYiLz48cGF0aCBkPSJNMzAgNDBINTBWNTBINzBWNjBINTBWNzBIMzBWNjBWNTBWNDBaIiBmaWxsPSIjMzMzIi8+PC9zdmc+" alt="South Africa" class="region-map">
+                                            <span>South Africa</span>
+                                        </label>
+                                        <button class="details-btn" data-region="south-africa">Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Asia -->
+                        <div class="region-section">
+                            <h3>Asia</h3>
+                            <div class="region-options row">
+                                <div class="col-md-6">
+                                    <div class="region-option">
+                                        <input type="checkbox" id="north-asia" value="North Asia" class="region-checkbox">
+                                        <label for="north-asia" class="region-label">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNmY0ZmYiLz48cGF0aCBkPSJNMjAgMTBINjBWMjBIODBWMzBINjBWMjBIMjBWMTBaIiBmaWxsPSIjMzMzIi8+PC9zdmc+" alt="North Asia" class="region-map">
+                                            <span>North Asia</span>
+                                        </label>
+                                        <button class="details-btn" data-region="north-asia">Details</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="region-option">
+                                        <input type="checkbox" id="middle-east" value="Middle East" class="region-checkbox">
+                                        <label for="middle-east" class="region-label">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNmY0ZmYiLz48cGF0aCBkPSJNNDAgMjBINjBWMzBINzBWNDBINjBWNTBINDBWNDBWMzBWMjBaIiBmaWxsPSIjMzMzIi8+PC9zdmc+" alt="Middle East" class="region-map">
+                                            <span>Middle East</span>
+                                        </label>
+                                        <button class="details-btn" data-region="middle-east">Details</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="region-option">
+                                        <input type="checkbox" id="central-south-asia" value="Central or South Asia" class="region-checkbox">
+                                        <label for="central-south-asia" class="region-label">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNmY0ZmYiLz48cGF0aCBkPSJNMzAgMzBINTBWNDBINzBWNTBINTBWNjBIMzBWNTBWNDBWMzBaIiBmaWxsPSIjMzMzIi8+PC9zdmc+" alt="Central or South Asia" class="region-map">
+                                            <span>Central or South Asia</span>
+                                        </label>
+                                        <button class="details-btn" data-region="central-south-asia">Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Australia and Oceania -->
+                        <div class="region-section">
+                            <h3>Australia and Oceania</h3>
+                            <div class="region-options row">
+                                <div class="col-md-6">
+                                    <div class="region-option">
+                                        <input type="checkbox" id="australia-oceania" value="Australia or Oceania" class="region-checkbox">
+                                        <label for="australia-oceania" class="region-label">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNmY0ZmYiLz48cGF0aCBkPSJNMjAgNDBINTBWNTBIODBWNjBINTBWNzBIMjBWNjBWNTBWNDBaIiBmaWxsPSIjMzMzIi8+PC9zdmc+" alt="Australia or Oceania" class="region-map">
+                                            <span>Australia or Oceania</span>
+                                        </label>
+                                        <button class="details-btn" data-region="australia-oceania">Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Interview - Follow-up Questions -->
+                <div class="step-content" id="step-5">
+                    <div class="step-header">
+                        <h1 class="step-title">Additional Information</h1>
+                        <p class="step-subtitle">Please answer these follow-up questions to help with the diagnosis</p>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div id="interviewProgress" class="progress-container" style="display: none;">
+                        <div class="progress-header">
+                            <span class="progress-text">Question <span id="currentQuestion">1</span> of 10</span>
+                            <span class="progress-percentage">10%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Loading Indicator -->
+                    <div id="questionLoading" class="loading-container" style="display: none;">
+                        <div class="loading-spinner"></div>
+                        <p class="loading-text">Generating your next question...</p>
+                    </div>
+                    
+                    <div id="followupQuestions" class="followup-questions"></div>
+                </div>
+
+                <!-- Step 6: Results -->
+                <div class="step-content" id="step-6">
+                    <div class="step-header">
+                        <h1 class="step-title">Analysis Results</h1>
+                    </div>
+                    
+                    <!-- Results Loading Indicator -->
+                    <div id="resultsLoading" class="loading-container" style="display: none;">
+                        <div class="loading-spinner"></div>
+                        <p class="loading-text">Analyzing your symptoms...</p>
+                        <div class="loading-details">
+                            <p>• Processing symptom information</p>
+                            <p>• Consulting medical knowledge base</p>
+                            <p>• Generating recommendations</p>
+                        </div>
+                    </div>
+                    
+                    <div id="analysisResults" class="analysis-results"></div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation-section">
+                <button class="btn btn-secondary" id="prevBtn" style="display: none;">Previous</button>
+                <button class="btn btn-primary" id="nextBtn">Continue</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
